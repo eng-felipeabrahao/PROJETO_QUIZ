@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <LINK rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Projeto Quiz</title>
+</head>
+
+<body>
+    <div class="intro bg-warning py-3 text-center">
+        <h2 class="fw-semibold text-dark display-5 my-4">Quiz sobre Fundamentos JS</h2>
+    </div>
+    <div class="quiz bg-secondary py-4">
+        <div class="wrapper">
+            <div class="final-score-container py-4 text-center">
+                <div class="container lead text-light">
+                    <p>Você Acertou <br>
+                        <span class="final-score text-success fw-bold display-1 p-3">0%</span><br>
+                        do Quiz!
+                    </p>
+                    <p class="d-none" id="user-correct-answers">Você acertou as questões:<br> <span class="text-success fw-bold"></span></p>
+                    <p class="d-none" id="user-incorrect-answers">Você errou as questões:<br> <span class="text-danger fw-bold"></span></p>
+                    <button type="button" class="my-5 btn btn-primary" onclick="location.reload(true)">Tentar Novamente</button>
+                    <button type="button" class="my-5 btn btn-primary" onclick="showCorrectAnswers()">Verificar minhas respostas</button>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="my-3 text-white fs-3 fw-normal fst-italic p-4">
+                Vamos testar seus conhecimentos em JavaScript? Pronto? Vamos começar!
+            </div>
+            <form class="quiz-form text-light">
+                <div class="row">
+                    <div class="col">
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                1. Qual é a principal diferença entre let e var?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion1" value="A" checked> Não existe diferença<br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion1" value="B" checked> let tem escopo de bloco<br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion1" value="C" checked> var é mais moderno<br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion1" value="D" checked> let não pode receber
+                                valores<br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                2. Qual método imprime informações no console?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion2" value="A" checked> <code
+                                    class="text-light">print() </code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion2" value="B" checked> <code
+                                    class="text-light">console.log()</code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion2" value="C" checked> <code
+                                    class="text-light">log.console()</code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion2" value="D" checked> <code
+                                    class="text-light">show()</code><br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                3. Qual tipo de dado representa verdadeiro ou falso?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion3" value="A" checked> String <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion3" value="B" checked> Number<br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion3" value="C" checked> Boolean<br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion3" value="D" checked> Null <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                4. Qual operador é usado para comparação estrita?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion4" value="A" checked> == <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion4" value="B" checked> === <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion4" value="C" checked> = <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion4" value="D" checked>
+                                <> <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                5. O que acontece quando uma variável é declarada, mas não recebe valor?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion5" value="A" checked> Recebe zero <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion5" value="B" checked> Recebe null automaticamente
+                                <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion5" value="C" checked> Recebe undefined <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion5" value="D" checked> Gera um erro <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                6. Qual estrutura é usada para repetir código enquanto uma condição for verdadeira?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion6" value="A" checked> for <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion6" value="B" checked> if<br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion6" value="C" checked> switch <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion6" value="D" checked> function <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                7. Qual palavra interrompe um loop imediatamente?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion7" value="A" checked> stop <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion7" value="B" checked> exit <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion7" value="C" checked> break <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion7" value="D" checked> return <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                8. Qual palavra ignora a iteração atual de um loop?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion8" value="A" checked> skip <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion8" value="B" checked> continue <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion8" value="C" checked> next <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion8" value="D" checked> pass <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                9. Qual é a forma correta de declarar uma função tradicional?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion9" value="A" checked> <code
+                                    class="text-light">function minhaFunc() {} </code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion9" value="B" checked> <code
+                                    class="text-light">minhaFunc function() {} </code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion9" value="C" checked> <code
+                                    class="text-light">func minhaFunc() {} </code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion9" value="D" checked> <code
+                                    class="text-light">def minhaFunc() {} </code> <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                10. Qual é a sintaxe correta de uma arrow function?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion10" value="A" checked> <code
+                                    class="text-light">function => () {} </code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion10" value="B" checked> <code
+                                    class="text-light">() => {} </code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion10" value="C" checked> => <code
+                                    class="text-light">function() </code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion10" value="D" checked> <code
+                                    class="text-light">arrow() {} </code> <br>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                11. O método <code class="fw-bold text-light">forEach()</code> é usado para:
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion11" value="A" checked> Ordenar arrays <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion11" value="B" checked> Criar objetos <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion11" value="C" checked> Percorrer elementos de um
+                                array <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion11" value="D" checked> Filtrar números
+                                automaticamente<br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                12. O que é um objeto em JavaScript?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion12" value="A" checked> Uma lista ordenada <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion12" value="B" checked> Um tipo numérico <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion12" value="C" checked> Uma coleção de pares
+                                chave/valor <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion12" value="D" checked> Uma função especial <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                13. Qual palavra-chave refere-se ao objeto atual dentro de um método?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion13" value="A" checked> self <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion13" value="B" checked> current <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion13" value="C" checked> this<br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion13" value="D" checked> object <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                14. O que é o DOM?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion14" value="A" checked> Uma biblioteca JavaScript
+                                <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion14" value="B" checked> Um banco de dados <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion14" value="C" checked> A representação da
+                                estrutura HTML da página <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion14" value="D" checked> Um servidor web <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                15. Qual método seleciona um elemento usando seletor CSS?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion15" value="A" checked> <code
+                                    class="text-light">getElement()</code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion15" value="B" checked> <code
+                                    class="text-light">querySelector()</code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion15" value="C" checked> <code
+                                    class="text-light">select()</code> <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion15" value="D" checked> <code
+                                    class="text-light">find()</code> <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                16. Qual evento ocorre quando um formulário é enviado?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion16" value="A" checked> click <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion16" value="B" checked> submit <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion16" value="C" checked> change <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion16" value="D" checked> input <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                17. Qual método executa uma função após um tempo determinado (uma única vez)?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion17" value="A" checked> <code
+                                    class="text-light">setInterval() </code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion17" value="B" checked> <code
+                                    class="text-light">setTimeout() </code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion17" value="C" checked> <code
+                                    class="text-light">delay() </code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion17" value="D" checked> <code
+                                    class="text-light">wait() </code><br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                18. Qual método é usado para testar uma expressão regular?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion18" value="A" checked> <code
+                                    class="text-light">test() </code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion18" value="B" checked> <code
+                                    class="text-light">regex() </code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion18" value="C" checked> <code
+                                    class="text-light">matchAll() </code><br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion18" value="D" checked> <code
+                                    class="text-light">validate() </code><br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                19. Qual é o resultado de <code class="text-light fw-bold">typeof null</code> em
+                                JavaScript?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion19" value="A" checked> null <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion19" value="B" checked> undefined <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion19" value="C" checked> object <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion19" value="D" checked> string <br>
+                            </label>
+                        </div>
+                        <div class="my-4">
+                            <p class="lead font-weight-normal">
+                                20. Qual estrutura permite múltiplas verificações baseadas em um valor específico?
+                            </p>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion20" value="A" checked> if <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion20" value="B" checked> for <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion20" value="C" checked> switch <br>
+                            </label>
+                        </div>
+                        <div class="form-check mv-2 text-white">
+                            <label class="form-check-label">
+                                <input type="radio" name="inputQuestion20" value="D" checked> while <br>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="my-5 text-center">
+                    <button type="submit" class="btn btn-warning text-dark">Enviar Respostas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
